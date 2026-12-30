@@ -222,6 +222,21 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# agent stuff
+.claude/*
+
 # data stuff
 old_ver/
 data/
+# Private financial files are ignored wherever they are saved
+*.db
+*.db-*
+*.sqlite*
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS][mM]
+*.[oO][dD][sS]
+*.[cC][sS][vV]
+*.[pP][dD][fF]
+# LibreOffice lock files
+.~lock.*#

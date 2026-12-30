@@ -23,7 +23,7 @@ milestone_status: open
 **M-1: Lokalna aplikacja zastępuje arkusz** — Status: open
 
 - **Intent:** Użytkownik prowadzi portfel wyłącznie w lokalnej aplikacji: importuje dotychczasowe dane, dodaje i poprawia wpisy, widzi poprawną wycenę, wyniki i historię. Stary arkusz przestaje być potrzebny.
-- **Source materials:** `context/changes/python-portfolio-tracker/research.md` oraz decyzje użytkownika (założenia Z-01 do Z-10 niżej).
+- **Source materials:** `context/changes/python-portfolio-tracker/research.md` oraz decyzje użytkownika (założenia Z-01 do Z-11 niżej).
 - **Done when:** każdy element F-NN i S-NN ma status `done`.
 - **Scope anchors:** („R#” to numer funkcji z tabeli „Lista funkcjonalności” w researchu)
   - MS-01: Import danych ze starego arkusza, sprawdzony przez porównanie z jego wartościami.
@@ -58,6 +58,7 @@ Obowiązują w każdym planie w tym kamieniu milowym. Zmiana założenia wymaga 
 | Z-08 | Cenę każdego aktywa można wpisać ręcznie. Aplikacja działa także wtedy, gdy żadne zewnętrzne źródło nie odpowiada. | Research; użytkownik |
 | Z-09 | Aplikacja działa tylko lokalnie, dla jednej osoby. Prawdziwe dane finansowe nie trafiają do repozytorium: ani baza, ani arkusz, ani wyciągi, ani dane w testach. | Research |
 | Z-10 | Zachowanie makr odtwarzamy własnym kodem i nie kopiujemy ich treści, bo nie mają podanej licencji. | Research |
+| Z-11 | Przy starcie aplikacja sama tworzy bazę, jeśli jej nie ma, a istniejącą aktualizuje migracjami bez utraty danych. Użytkownik nie uruchamia do tego osobnych poleceń. | Użytkownik |
 
 Warunki techniczne (wymienne źródła danych za interfejsem, dane w bazie, modułowe dodawanie źródeł) są w `context/foundation/lessons.md` i obowiązują tak samo jak ta lista.
 
@@ -77,7 +78,7 @@ Portfel jest dziś prowadzony w arkuszu z rozbudowanymi makrami, który po cichu
 
 | ID | Change ID | Outcome (user can …) | Prerequisites | PRD refs | Status |
 |---|---|---|---|---|---|
-| F-01 | local-app-skeleton | (foundation) aplikacja uruchamia się lokalnie, prywatne dane są chronione, a wyniki da się porównać z arkuszem | — | MS-01, MS-02 | ready |
+| F-01 | local-app-skeleton | (foundation) aplikacja uruchamia się lokalnie, prywatne dane są chronione, a wyniki da się porównać z arkuszem | — | MS-01, MS-02 | in-progress |
 | S-01 | verified-portfolio-import | zaimportować stary arkusz i zobaczyć zgodne pozycje i gotówkę | F-01 | MS-01, MS-02, MS-11 | proposed |
 | S-02 | transaction-editing | dodać, poprawić i usunąć transakcję i od razu zobaczyć nowy stan | S-01 | MS-03, MS-11 | proposed |
 | S-03 | compound-operations | zapisać operację złożoną jako jedną całość | S-02 | MS-04 | proposed |
@@ -131,7 +132,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Unknowns:**
   - Czy oprócz porównania z arkuszem mają powstawać testy automatyczne na zmyślonych danych? — Owner: user. Block: no.
 - **Risk:** Ochrona danych musi powstać przed pierwszym importem, bo raz wysłane dane trudno usunąć z historii repozytorium. Zakres ma zostać minimalny: bez tabel i ekranów na zapas.
-- **Status:** ready
+- **Status:** in-progress
 
 ## Slices
 
@@ -145,7 +146,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Blockers:** —
 - **Unknowns:**
   - Czy trzy kwoty zapisane w arkuszu jako tekst użytkownik poprawia w pliku, czy zatwierdza odczytaną wartość podczas importu? — Owner: user. Block: no.
-- **Risk:** Miara sukcesu to 50 z 50 zgodnych pozycji i gotówka zgodna po odczytaniu trzech kwot tekstowych. Splitów nie ma w danych, więc ich poprawność trzeba sprawdzić osobno w S-03.
+- **Risk:** Miara sukcesu to 50 z 50 zgodnych pozycji i gotówka zgodna po odczytaniu trzech kwot tekstowych. Splitów nie ma w danych, więc ich poprawność trzeba sprawdzić osobno w S-03. W tym elemencie powstaje baza, więc pierwszy start bez pliku bazy musi ją utworzyć automatycznie (Z-11).
 - **Status:** proposed
 
 ### S-02: Dodawanie i poprawianie transakcji
@@ -361,7 +362,7 @@ Research jest wspólny dla wszystkich elementów, dlatego podawaj go przy każdy
 - **Fundusze mieszane (podział na klasy)** — Why parked: użytkownik nie wybrał ich do zakresu.
 - **Obligacje OTS, ROR i DOR** — Why parked: arkusz ich nie obsługuje i nie ma ich w danych. Oprocentowanie jest w pliku ministerstwa, więc można do nich wrócić.
 - **Harmonogram zadań, wznawianie po limicie czasu i migracje między wersjami arkusza** — Why parked: rozwiązują ograniczenia Google, których lokalna aplikacja nie ma.
-- **Dostęp z sieci, wielu użytkowników i logowanie** — Why parked: sprzeczne z Z-09.
+- **Dostęp z sieci, wielu użytkowników i logowanie** — Why parked: sprzeczne z Z-09. Gdyby aplikacja miała działać jako serwer, trzeba włączyć i skonfigurować telemetrię FastAPI. Dziś jest celowo wyłączona w `src/portfolio_tracker/web.py`, bo aplikacja działa tylko lokalnie.
 
 ## Milestone History
 

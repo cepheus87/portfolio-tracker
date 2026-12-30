@@ -1,0 +1,17 @@
+---
+change_id: local-app-skeleton
+title: Lokalny szkielet aplikacji z ochroną danych i porównaniem z arkuszem
+status: implementing
+created: 2026-12-30
+updated: 2026-12-30
+archived_at: null
+---
+
+## Notes
+
+Element F-01 z `context/foundation/roadmap.md`. Research jest wspólny dla całego kamienia milowego: `context/changes/python-portfolio-tracker/research.md`.
+
+Odstępstwa od planu (decyzje użytkownika z 2026-12-30):
+
+- Domyślny port to 8101, a nie 8000, jak pierwotnie zakładał plan (`plan.md` poprawiony). README w fazie 3 ma podawać 8101.
+- Eksport telemetrii FastAPI jest celowo wyłączony w `src/portfolio_tracker/web.py`, bo aplikacja działa tylko lokalnie. Przy rozwijaniu jej jako serwera trzeba go włączyć i skonfigurować.
