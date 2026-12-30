@@ -279,16 +279,16 @@ Kontrole uruchamiają się same po wysłaniu zmian, a README pozwala uruchomić 
 
 #### Automated
 
-- [x] 1.1 Środowisko instaluje się z pliku blokady: `uv sync --locked`
-- [x] 1.2 Git ignoruje przykładowe prywatne pliki, każdy wypisany w wyniku: `git check-ignore x.db x.db-wal x.sqlite3 x.xls x.xlsx x.XLSX x.ods x.csv x.CSV x.pdf`
-- [x] 1.3 Żaden śledzony plik nie pasuje do reguł ignorowania, wynik jest pusty: `git ls-files -ci --exclude-standard`
-- [x] 1.4 Plik projektu nie zawiera adresu e-mail: `! grep -n "@" pyproject.toml`
-- [x] 1.5 Testy przechodzą, w tym adres 127.0.0.1, odrzucenie obcego nagłówka Host i wybór katalogu danych: `uv run pytest`
-- [x] 1.6 Kontrola stylu i typów przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy`
+- [x] 1.1 Środowisko instaluje się z pliku blokady: `uv sync --locked` — 92d1558
+- [x] 1.2 Git ignoruje przykładowe prywatne pliki, każdy wypisany w wyniku: `git check-ignore x.db x.db-wal x.sqlite3 x.xls x.xlsx x.XLSX x.ods x.csv x.CSV x.pdf` — 92d1558
+- [x] 1.3 Żaden śledzony plik nie pasuje do reguł ignorowania, wynik jest pusty: `git ls-files -ci --exclude-standard` — 92d1558
+- [x] 1.4 Plik projektu nie zawiera adresu e-mail: `! grep -n "@" pyproject.toml` — 92d1558
+- [x] 1.5 Testy przechodzą, w tym adres 127.0.0.1, odrzucenie obcego nagłówka Host i wybór katalogu danych: `uv run pytest` — 92d1558
+- [x] 1.6 Kontrola stylu i typów przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy` — 92d1558
 
 #### Manual
 
-- [x] 1.7 Po `uv run portfolio-tracker` strona pod `http://127.0.0.1:8101` pokazuje polski tekst i właściwy katalog danych, a Ctrl+C zatrzymuje aplikację
+- [x] 1.7 Po `uv run portfolio-tracker` strona pod `http://127.0.0.1:8101` pokazuje polski tekst i właściwy katalog danych, a Ctrl+C zatrzymuje aplikację — 92d1558
 
 ### Phase 2: Wzorzec i porównanie
 
