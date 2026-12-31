@@ -1,10 +1,10 @@
 ---
 change_id: local-app-skeleton
 title: Lokalny szkielet aplikacji z ochroną danych i porównaniem z arkuszem
-status: impl_reviewed
+status: archived
 created: 2026-12-30
 updated: 2026-12-31
-archived_at: null
+archived_at: 2026-12-31T16:22:12Z
 ---
 
 ## Notes

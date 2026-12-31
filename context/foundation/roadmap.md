@@ -81,7 +81,7 @@ Portfel jest dziś prowadzony w arkuszu z rozbudowanymi makrami, który po cichu
 
 | ID | Change ID | Outcome (user can …) | Prerequisites | PRD refs | Status |
 |---|---|---|---|---|---|
-| F-01 | local-app-skeleton | (foundation) aplikacja uruchamia się lokalnie, prywatne dane są chronione, a wyniki da się porównać z arkuszem | — | MS-01, MS-02 | in-progress |
+| F-01 | local-app-skeleton | (foundation) aplikacja uruchamia się lokalnie, prywatne dane są chronione, a wyniki da się porównać z arkuszem | — | MS-01, MS-02 | done |
 | F-02 | gui-template | (foundation) każda strona ma ten sam układ z menu bocznym i wspólne komponenty | F-01 | MS-16 | proposed |
 | S-01 | verified-portfolio-import | zaimportować stary arkusz i zobaczyć zgodne pozycje i gotówkę | F-01, F-02 | MS-01, MS-02, MS-11 | proposed |
 | S-02 | transaction-editing | dodać, poprawić i usunąć transakcję i od razu zobaczyć nowy stan | S-01 | MS-03, MS-11 | proposed |
@@ -136,7 +136,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Unknowns:**
   - Czy oprócz porównania z arkuszem mają powstawać testy automatyczne na zmyślonych danych? — Owner: user. Block: no.
 - **Risk:** Ochrona danych musi powstać przed pierwszym importem, bo raz wysłane dane trudno usunąć z historii repozytorium. Zakres ma zostać minimalny: bez tabel i ekranów na zapas.
-- **Status:** in-progress
+- **Status:** done
 
 ### F-02: Stały szablon GUI
 
@@ -390,3 +390,5 @@ Research `python-portfolio-tracker` jest wspólny dla wszystkich elementów poza
 ## Milestone History
 
 ## Done
+
+- **F-01: (foundation) pusta aplikacja uruchamia się lokalnie jednym poleceniem, prywatne pliki są wykluczone z repozytorium, a wyniki obliczeń można porównać z wartościami z arkusza na komputerze użytkownika.** — Archived 2026-12-31 → `context/archive/2026-12-30-local-app-skeleton/`. Lesson: —.
