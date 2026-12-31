@@ -3,7 +3,7 @@ change_id: local-app-skeleton
 title: Lokalny szkielet aplikacji z ochroną danych i porównaniem z arkuszem
 status: implementing
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 archived_at: null
 ---
 
@@ -15,3 +15,7 @@ Odstępstwa od planu (decyzje użytkownika z 2026-12-30):
 
 - Domyślny port to 8101, a nie 8000, jak pierwotnie zakładał plan (`plan.md` poprawiony). README w fazie 3 ma podawać 8101.
 - Eksport telemetrii FastAPI jest celowo wyłączony w `src/portfolio_tracker/web.py`, bo aplikacja działa tylko lokalnie. Przy rozwijaniu jej jako serwera trzeba go włączyć i skonfigurować.
+
+Uzupełnienie planu (decyzja użytkownika z 2026-12-31):
+
+- Brakująca pozycja jest w raporcie z porównania jednym wpisem, a każda różnica podaje adres komórki w arkuszu, z której pochodzi wartość. Adresy podaje odczyt arkusza w polu `locations` stanu portfela. Silnik obliczeń (S-01) zostawia to pole puste.

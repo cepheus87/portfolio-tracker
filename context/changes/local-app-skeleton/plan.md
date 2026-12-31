@@ -294,15 +294,15 @@ Kontrole uruchamiają się same po wysłaniu zmian, a README pozwala uruchomić 
 
 #### Automated
 
-- [ ] 2.1 Testy odczytu przechodzą, w tym każdy przypadek `ReferenceDataError` z kontraktu: `uv run pytest tests/reference/test_xlsx.py`
-- [ ] 2.2 Testy porównania przechodzą, w tym granica progu (1000,00 i 1000,004 zgodne; 1000,00 i 1000,005 oraz 1000,00 i 1000,01 niezgodne) i brak pozycji po każdej ze stron: `uv run pytest tests/reference/test_compare.py`
-- [ ] 2.3 Wszystkie testy przechodzą: `uv run pytest`
-- [ ] 2.4 Kontrola stylu i typów nadal przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy`
-- [ ] 2.5 Prawdziwy wzorzec daje 50 pozycji, 7 kont i kod 0: `uv run portfolio-tracker check-reference "old_ver/Portfolio_tracker_form 2.1.xlsx"`
+- [x] 2.1 Testy odczytu przechodzą, w tym każdy przypadek `ReferenceDataError` z kontraktu: `uv run pytest tests/reference/test_xlsx.py`
+- [x] 2.2 Testy porównania przechodzą, w tym granica progu (1000,00 i 1000,004 zgodne; 1000,00 i 1000,005 oraz 1000,00 i 1000,01 niezgodne) i brak pozycji po każdej ze stron: `uv run pytest tests/reference/test_compare.py`
+- [x] 2.3 Wszystkie testy przechodzą: `uv run pytest`
+- [x] 2.4 Kontrola stylu i typów nadal przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy`
+- [x] 2.5 Prawdziwy wzorzec daje 50 pozycji, 7 kont i kod 0: `uv run portfolio-tracker check-reference "old_ver/Portfolio_tracker_form 2.1.xlsx"`
 
 #### Manual
 
-- [ ] 2.6 Kopia xlsx otwarta i zapisana w LibreOffice albo celowo uszkodzona daje zrozumiały komunikat ze wskazaniem komórki, a oryginał pozostaje bez zmian
+- [x] 2.6 Kopia xlsx otwarta i zapisana w LibreOffice albo celowo uszkodzona daje zrozumiały komunikat ze wskazaniem komórki, a oryginał pozostaje bez zmian
 
 ### Phase 3: CI i README
 

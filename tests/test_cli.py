@@ -1,12 +1,16 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 import uvicorn
 from fastapi import FastAPI
+from openpyxl import Workbook
 
 from portfolio_tracker.cli import main
 from portfolio_tracker.settings import DATA_DIR_VARIABLE
+
+type SaveWorkbook = Callable[[Workbook], Path]
 
 
 @dataclass(frozen=True)
@@ -68,3 +72,41 @@ def test_address_cannot_be_changed(
     assert error.value.code == 2
     assert server_runs == []
     assert not data_dir.exists()
+
+
+def test_check_reference_accepts_correct_file(
+    server_runs: list[ServerRun],
+    data_dir: Path,
+    reference_workbook: Workbook,
+    save_workbook: SaveWorkbook,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    path = save_workbook(reference_workbook)
+
+    assert main(["check-reference", str(path)]) == 0
+
+    # The whole output is compared, so it cannot reveal any amount.
+    output = capsys.readouterr()
+    assert output.out == "Plik nadaje się na wzorzec. Pozycje: 3, konta: 3.\n"
+    assert output.err == ""
+    assert server_runs == []
+    assert not data_dir.exists()
+
+
+def test_check_reference_rejects_damaged_file(
+    server_runs: list[ServerRun],
+    reference_workbook: Workbook,
+    save_workbook: SaveWorkbook,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    reference_workbook["Portfolio"]["H4"] = "987,65 zł"
+    path = save_workbook(reference_workbook)
+
+    assert main(["check-reference", str(path)]) == 1
+
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Portfolio!H4" in output.err
+    assert "Google Sheets" in output.err
+    assert "987" not in output.err
+    assert server_runs == []

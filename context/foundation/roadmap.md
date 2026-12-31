@@ -164,6 +164,9 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Unknowns:**
   - Czy trzy kwoty zapisane w arkuszu jako tekst użytkownik poprawia w pliku, czy zatwierdza odczytaną wartość podczas importu? — Owner: user. Block: no.
 - **Risk:** Miara sukcesu to 50 z 50 zgodnych pozycji i gotówka zgodna po odczytaniu trzech kwot tekstowych. Splitów nie ma w danych, więc ich poprawność trzeba sprawdzić osobno w S-03. W tym elemencie powstaje baza, więc pierwszy start bez pliku bazy musi ją utworzyć automatycznie (Z-11).
+- **Implementation notes:**
+  - Import plików xlsx w formacie Portfolio Tracker 2.1 do bazy może wykorzystać kod z F-01, `src/portfolio_tracker/reference/xlsx.py`: otwieranie pliku, wyszukiwanie kolumn po nagłówkach, dokładną zamianę liczb na `Decimal` oraz błędy z adresem komórki. Te części są dziś prywatne dla modułu, więc trzeba je wydzielić do wspólnego modułu, z którego skorzystają import i odczyt wzorca.
+  - Do napisania zostaje odczyt zakładki `Transakcje`, której F-01 nie czyta, i zapis do bazy. Do bazy trafiają tylko transakcje. Pozycje i gotówka odczytane z `Portfolio` i `Dashboard` pozostają wzorcem do porównania (Z-01).
 - **Status:** proposed
 
 ### S-02: Dodawanie i poprawianie transakcji
