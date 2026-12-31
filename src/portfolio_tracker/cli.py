@@ -9,7 +9,7 @@ import uvicorn
 
 from portfolio_tracker.reference.model import ReferenceDataError
 from portfolio_tracker.reference.xlsx import XlsxReferenceSource
-from portfolio_tracker.settings import load_settings
+from portfolio_tracker.settings import DATA_DIR_VARIABLE, load_settings
 from portfolio_tracker.web import create_app
 
 # Fixed on purpose: the application must not be reachable from other devices.
@@ -33,7 +33,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--port",
-        type=int,
+        type=_port,
         default=DEFAULT_PORT,
         help="port lokalnego serwera (domyślnie %(default)s)",
     )
@@ -49,9 +49,25 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _port(text: str) -> int:
+    if text.isdecimal() and 1 <= int(text) <= 65535:
+        return int(text)
+    raise argparse.ArgumentTypeError("port musi być liczbą od 1 do 65535")
+
+
 def _serve(port: int) -> int:
-    settings = load_settings()
-    settings.data_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        settings = load_settings()
+        # Private data: a new directory is closed to other users of the computer.
+        settings.data_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    except (OSError, RuntimeError) as error:
+        # RuntimeError: "~" with a user that does not exist.
+        print(
+            f"Nie można użyć katalogu danych: {error}\n"
+            f"Sprawdź zmienną {DATA_DIR_VARIABLE}.",
+            file=sys.stderr,
+        )
+        return 1
     uvicorn.run(create_app(settings), host=HOST, port=port)
     return 0
 

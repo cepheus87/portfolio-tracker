@@ -1,7 +1,7 @@
 ---
 change_id: local-app-skeleton
 title: Lokalny szkielet aplikacji z ochroną danych i porównaniem z arkuszem
-status: implementing
+status: impl_reviewed
 created: 2026-12-30
 updated: 2026-12-31
 archived_at: null
@@ -19,3 +19,11 @@ Odstępstwa od planu (decyzje użytkownika z 2026-12-30):
 Uzupełnienie planu (decyzja użytkownika z 2026-12-31):
 
 - Brakująca pozycja jest w raporcie z porównania jednym wpisem, a każda różnica podaje adres komórki w arkuszu, z której pochodzi wartość. Adresy podaje odczyt arkusza w polu `locations` stanu portfela. Silnik obliczeń (S-01) zostawia to pole puste.
+
+Zaostrzenia odczytu arkusza względem planu (decyzja użytkownika z 2026-12-31, zgodnie z Z-07). Błąd z podaniem miejsca powstaje także, gdy:
+
+- wiersz `Portfolio` bez tickera ma jakąś liczbę albo klasę inną niż „Gotówka”;
+- w tabeli kont jest gotówka bez nazwy konta albo pod pustym wierszem są dalsze konta;
+- konto pozycji nie występuje w tabeli kont;
+- wymagane kolumny się powtarzają albo komplet nagłówków jest w więcej niż jednym wierszu;
+- komórka zawiera nieskończoność lub kod błędu arkusza zapisany jako tekst.

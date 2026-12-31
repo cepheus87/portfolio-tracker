@@ -308,10 +308,10 @@ Kontrole uruchamiają się same po wysłaniu zmian, a README pozwala uruchomić 
 
 #### Automated
 
-- [x] 3.1 Pełny zestaw poleceń z workflow przechodzi lokalnie: `uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
-- [x] 3.2 Testy nie zależą od prywatnych plików, brak odwołań w wyniku: `! grep -rn "old_ver" tests .github`
+- [x] 3.1 Pełny zestaw poleceń z workflow przechodzi lokalnie: `uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest` — 98d9885
+- [x] 3.2 Testy nie zależą od prywatnych plików, brak odwołań w wyniku: `! grep -rn "old_ver" tests .github` — 98d9885
 
 #### Manual
 
-- [ ] 3.3 Workflow kończy się powodzeniem na GitHubie po wysłaniu gałęzi i otwarciu pull requesta przez użytkownika
-- [ ] 3.4 Uruchomienie według samego README działa krok po kroku
+- [x] 3.3 Workflow kończy się powodzeniem na GitHubie po wysłaniu gałęzi i otwarciu pull requesta przez użytkownika — 98d9885
+- [x] 3.4 Uruchomienie według samego README działa krok po kroku — 98d9885

@@ -74,6 +74,58 @@ def test_address_cannot_be_changed(
     assert not data_dir.exists()
 
 
+def test_new_data_dir_is_closed_to_other_users(
+    server_runs: list[ServerRun], data_dir: Path
+) -> None:
+    assert main([]) == 0
+
+    assert data_dir.stat().st_mode & 0o077 == 0
+
+
+@pytest.mark.parametrize("port", ["0", "65536", "-1", "abc"])
+def test_wrong_port_is_rejected(
+    server_runs: list[ServerRun],
+    data_dir: Path,
+    port: str,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    with pytest.raises(SystemExit) as error:
+        main(["--port", port])
+
+    assert error.value.code == 2
+    assert "port musi być liczbą od 1 do 65535" in capsys.readouterr().err
+    assert server_runs == []
+    assert not data_dir.exists()
+
+
+def test_file_instead_of_data_dir(
+    server_runs: list[ServerRun], data_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    data_dir.parent.mkdir()
+    data_dir.write_text("zmyślona treść", encoding="utf-8")
+
+    assert main([]) == 1
+
+    message = capsys.readouterr().err
+    assert str(data_dir) in message
+    assert DATA_DIR_VARIABLE in message
+    assert server_runs == []
+    assert data_dir.read_text(encoding="utf-8") == "zmyślona treść"
+
+
+def test_data_dir_of_unknown_user(
+    server_runs: list[ServerRun],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv(DATA_DIR_VARIABLE, "~no-such-user-x/data")
+
+    assert main([]) == 1
+
+    assert DATA_DIR_VARIABLE in capsys.readouterr().err
+    assert server_runs == []
+
+
 def test_check_reference_accepts_correct_file(
     server_runs: list[ServerRun],
     data_dir: Path,

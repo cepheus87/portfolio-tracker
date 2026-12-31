@@ -149,6 +149,8 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Zakres ma zostać mały: układ strony, motyw i tylko komponenty potrzebne w S-01. Kolejne komponenty dochodzą razem z widokami. Menu pokazuje tylko strony, które już istnieją. Tabler nie był jeszcze sprawdzony w przeglądarce razem z tą aplikacją.
+- **Implementation notes:**
+  - Wspólny układ ma zawierać ikonkę strony (favicon) z pliku w projekcie. Dziś aplikacja jej nie ma, więc przeglądarka dostaje 404 na `/favicon.ico`. Niczego to nie psuje, ale zaśmieca log.
 - **Status:** proposed
 
 ## Slices

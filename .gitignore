@@ -228,15 +228,16 @@ __marimo__/
 # data stuff
 old_ver/
 data/
-# Private financial files are ignored wherever they are saved
-*.db
-*.db-*
-*.sqlite*
-*.[xX][lL][sS]
-*.[xX][lL][sS][xX]
-*.[xX][lL][sS][mM]
-*.[oO][dD][sS]
-*.[cC][sS][vV]
-*.[pP][dD][fF]
+# Private financial files are ignored wherever they are saved, also as copies such
+# as file.xlsx.bak or file.csv.gz
+*.[dD][bB]
+*.[dD][bB][.-]*
+*.[sS][qQ][lL][iI][tT][eE]*
+*.[xX][lL][sS]*
+*.[oO][dD][sS]*
+*.[fF][oO][dD][sS]*
+*.[cC][sS][vV]*
+*.[tT][sS][vV]*
+*.[pP][dD][fF]*
 # LibreOffice lock files
 .~lock.*#

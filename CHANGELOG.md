@@ -9,6 +9,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 ### Fixed
 
-## [0.0.1] - 2026-12-31
+## [0.1.0] - 2026-12-31
 ### Added
- - Technical sceleton of aplication
+ - Technical skeleton of the application

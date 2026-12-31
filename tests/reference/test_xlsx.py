@@ -300,6 +300,84 @@ def test_other_content_instead_of_number(
     assert message == f"Komórka {sheet}!{cell} nie zawiera liczby."
 
 
+def test_amount_formatted_as_date_is_not_revealed(
+    reference_workbook: Workbook,
+    save_workbook: SaveWorkbook,
+    recwarn: pytest.WarningsRecorder,
+) -> None:
+    """openpyxl warns about a number too large for a date and quotes the number."""
+    expected = XlsxReferenceSource(save_workbook(reference_workbook)).load()
+    portfolio = reference_workbook["Portfolio"]
+    # J is not a required column, so the file is still correct.
+    portfolio["J3"] = 3123456.78
+    portfolio["J3"].number_format = "yyyy-mm-dd"
+
+    assert XlsxReferenceSource(save_workbook(reference_workbook)).load() == expected
+
+    portfolio["H3"] = 3123456.78
+    portfolio["H3"].number_format = "yyyy-mm-dd"
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == "Komórka Portfolio!H3 zawiera błąd arkusza."
+    assert recwarn.list == []
+
+
+def test_infinite_number(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook
+) -> None:
+    reference_workbook["Portfolio"]["H3"] = "=F3*G3"
+    path = save_workbook(reference_workbook)
+    store_result(path, "H3", "n", "1E999")
+
+    assert load_error(path) == "Komórka Portfolio!H3 nie zawiera liczby."
+
+
+def test_error_stored_as_text(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook
+) -> None:
+    reference_workbook["Portfolio"]["B3"] = "=B4"
+    path = save_workbook(reference_workbook)
+    store_result(path, "B3", "str", "#N/A")
+
+    assert load_error(path) == "Komórka Portfolio!B3 zawiera błąd arkusza."
+
+
+def test_position_without_ticker_and_numbers(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook
+) -> None:
+    for column in "BFGHI":
+        reference_workbook["Portfolio"][f"{column}6"] = None
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == "Komórka Portfolio!B6 jest pusta."
+
+
+@pytest.mark.parametrize("row", [5, 45])
+def test_second_table_with_all_headers(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook, row: int
+) -> None:
+    reference_workbook["Dashboard"].cell(row, 5, "Konto")
+    reference_workbook["Dashboard"].cell(row, 6, "Gotówka")
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == (
+        "W zakładce Dashboard jest więcej niż jedna tabela z wymaganymi kolumnami."
+    )
+
+
+def test_repeated_header(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook
+) -> None:
+    reference_workbook["Portfolio"]["K1"] = "Koszt PLN"
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == "W zakładce Portfolio powtarzają się kolumny: „Koszt PLN”."
+
+
 def test_number_instead_of_text(
     reference_workbook: Workbook, save_workbook: SaveWorkbook
 ) -> None:
@@ -328,6 +406,34 @@ def test_repeated_account(
     message = load_error(save_workbook(reference_workbook))
 
     assert "Dashboard!E34 powtarza wcześniejsze konto" in message
+
+
+def test_account_below_an_empty_row(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook
+) -> None:
+    # Account B loses its name and cash, but account C is still below it.
+    reference_workbook["Dashboard"]["E33"] = None
+    reference_workbook["Dashboard"]["I33"] = None
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == (
+        "Komórka Dashboard!E34 zawiera konto pod pustym wierszem tabeli kont."
+    )
+
+
+@pytest.mark.parametrize("name", ["Konto X", "Konto B "])
+def test_position_on_an_account_without_cash(
+    reference_workbook: Workbook, save_workbook: SaveWorkbook, name: str
+) -> None:
+    reference_workbook["Dashboard"]["E33"] = name
+
+    message = load_error(save_workbook(reference_workbook))
+
+    assert message == (
+        "Konto pozycji z komórki Portfolio!B6 "
+        "nie występuje w tabeli kont w zakładce Dashboard."
+    )
 
 
 def test_no_positions(
