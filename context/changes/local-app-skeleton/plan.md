@@ -294,22 +294,22 @@ Kontrole uruchamiają się same po wysłaniu zmian, a README pozwala uruchomić 
 
 #### Automated
 
-- [x] 2.1 Testy odczytu przechodzą, w tym każdy przypadek `ReferenceDataError` z kontraktu: `uv run pytest tests/reference/test_xlsx.py`
-- [x] 2.2 Testy porównania przechodzą, w tym granica progu (1000,00 i 1000,004 zgodne; 1000,00 i 1000,005 oraz 1000,00 i 1000,01 niezgodne) i brak pozycji po każdej ze stron: `uv run pytest tests/reference/test_compare.py`
-- [x] 2.3 Wszystkie testy przechodzą: `uv run pytest`
-- [x] 2.4 Kontrola stylu i typów nadal przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy`
-- [x] 2.5 Prawdziwy wzorzec daje 50 pozycji, 7 kont i kod 0: `uv run portfolio-tracker check-reference "old_ver/Portfolio_tracker_form 2.1.xlsx"`
+- [x] 2.1 Testy odczytu przechodzą, w tym każdy przypadek `ReferenceDataError` z kontraktu: `uv run pytest tests/reference/test_xlsx.py` — 51d9763
+- [x] 2.2 Testy porównania przechodzą, w tym granica progu (1000,00 i 1000,004 zgodne; 1000,00 i 1000,005 oraz 1000,00 i 1000,01 niezgodne) i brak pozycji po każdej ze stron: `uv run pytest tests/reference/test_compare.py` — 51d9763
+- [x] 2.3 Wszystkie testy przechodzą: `uv run pytest` — 51d9763
+- [x] 2.4 Kontrola stylu i typów nadal przechodzi: `uv run ruff check . && uv run ruff format --check . && uv run mypy` — 51d9763
+- [x] 2.5 Prawdziwy wzorzec daje 50 pozycji, 7 kont i kod 0: `uv run portfolio-tracker check-reference "old_ver/Portfolio_tracker_form 2.1.xlsx"` — 51d9763
 
 #### Manual
 
-- [x] 2.6 Kopia xlsx otwarta i zapisana w LibreOffice albo celowo uszkodzona daje zrozumiały komunikat ze wskazaniem komórki, a oryginał pozostaje bez zmian
+- [x] 2.6 Kopia xlsx otwarta i zapisana w LibreOffice albo celowo uszkodzona daje zrozumiały komunikat ze wskazaniem komórki, a oryginał pozostaje bez zmian — 51d9763
 
 ### Phase 3: CI i README
 
 #### Automated
 
-- [ ] 3.1 Pełny zestaw poleceń z workflow przechodzi lokalnie: `uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
-- [ ] 3.2 Testy nie zależą od prywatnych plików, brak odwołań w wyniku: `! grep -rn "old_ver" tests .github`
+- [x] 3.1 Pełny zestaw poleceń z workflow przechodzi lokalnie: `uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
+- [x] 3.2 Testy nie zależą od prywatnych plików, brak odwołań w wyniku: `! grep -rn "old_ver" tests .github`
 
 #### Manual
 
