@@ -3,7 +3,7 @@ project: Portfolio Tracker
 version: 1
 status: draft
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 prd_version: —
 main_goal: quality
 top_blocker: external
@@ -14,7 +14,7 @@ milestone_status: open
 
 # Roadmap: Portfolio Tracker
 
-> Źródła: `context/changes/python-portfolio-tracker/research.md`, decyzje użytkownika z 2026-12-30 i przegląd repozytorium.
+> Źródła: `context/changes/python-portfolio-tracker/research.md`, `context/changes/gui-template/research.md`, decyzje użytkownika z 2026-12-30 i 2026-12-31 oraz przegląd repozytorium.
 > Plik edytujemy w miejscu; następny kamień milowy jest jego kontynuacją. Do archiwum trafia tylko wtedy, gdy zastąpi go niezależna roadmapa.
 > Elementy są ułożone w kolejności zależności. Spisem treści jest tabela „At a glance”.
 
@@ -23,7 +23,7 @@ milestone_status: open
 **M-1: Lokalna aplikacja zastępuje arkusz** — Status: open
 
 - **Intent:** Użytkownik prowadzi portfel wyłącznie w lokalnej aplikacji: importuje dotychczasowe dane, dodaje i poprawia wpisy, widzi poprawną wycenę, wyniki i historię. Stary arkusz przestaje być potrzebny.
-- **Source materials:** `context/changes/python-portfolio-tracker/research.md` oraz decyzje użytkownika (założenia Z-01 do Z-11 niżej).
+- **Source materials:** `context/changes/python-portfolio-tracker/research.md`, `context/changes/gui-template/research.md` oraz decyzje użytkownika (założenia Z-01 do Z-13 niżej).
 - **Done when:** każdy element F-NN i S-NN ma status `done`.
 - **Scope anchors:** („R#” to numer funkcji z tabeli „Lista funkcjonalności” w researchu)
   - MS-01: Import danych ze starego arkusza, sprawdzony przez porównanie z jego wartościami.
@@ -41,6 +41,7 @@ milestone_status: open
   - MS-13: Salda w walutach obcych (decyzja użytkownika: po wersji z gotówką tylko w PLN).
   - MS-14: Obligacje indeksowane i notowane na Catalyst (R10).
   - MS-15: Benchmarki (R18).
+  - MS-16: Jeden stały szablon GUI dla całej aplikacji (wymaganie użytkownika).
 
 ### Założenia wiążące
 
@@ -59,6 +60,8 @@ Obowiązują w każdym planie w tym kamieniu milowym. Zmiana założenia wymaga 
 | Z-09 | Aplikacja działa tylko lokalnie, dla jednej osoby. Prawdziwe dane finansowe nie trafiają do repozytorium: ani baza, ani arkusz, ani wyciągi, ani dane w testach. | Research |
 | Z-10 | Zachowanie makr odtwarzamy własnym kodem i nie kopiujemy ich treści, bo nie mają podanej licencji. | Research |
 | Z-11 | Przy starcie aplikacja sama tworzy bazę, jeśli jej nie ma, a istniejącą aktualizuje migracjami bez utraty danych. Użytkownik nie uruchamia do tego osobnych poleceń. | Użytkownik |
+| Z-12 | Cała aplikacja ma jeden stały wygląd: szablon Tabler, menu boczne i na razie tylko jasny motyw. Widoki korzystają ze wspólnego układu, wspólnych komponentów i jednego pliku motywu, a same nie ustalają kolorów ani stylów. | Użytkownik |
+| Z-13 | Biblioteki użyte w GUI mają darmową licencję, a ich pliki leżą w projekcie w przypiętej wersji. Strony nie ładują niczego z zewnętrznych serwerów. | Użytkownik; Research |
 
 Warunki techniczne (wymienne źródła danych za interfejsem, dane w bazie, modułowe dodawanie źródeł) są w `context/foundation/lessons.md` i obowiązują tak samo jak ta lista.
 
@@ -79,7 +82,8 @@ Portfel jest dziś prowadzony w arkuszu z rozbudowanymi makrami, który po cichu
 | ID | Change ID | Outcome (user can …) | Prerequisites | PRD refs | Status |
 |---|---|---|---|---|---|
 | F-01 | local-app-skeleton | (foundation) aplikacja uruchamia się lokalnie, prywatne dane są chronione, a wyniki da się porównać z arkuszem | — | MS-01, MS-02 | in-progress |
-| S-01 | verified-portfolio-import | zaimportować stary arkusz i zobaczyć zgodne pozycje i gotówkę | F-01 | MS-01, MS-02, MS-11 | proposed |
+| F-02 | gui-template | (foundation) każda strona ma ten sam układ z menu bocznym i wspólne komponenty | F-01 | MS-16 | proposed |
+| S-01 | verified-portfolio-import | zaimportować stary arkusz i zobaczyć zgodne pozycje i gotówkę | F-01, F-02 | MS-01, MS-02, MS-11 | proposed |
 | S-02 | transaction-editing | dodać, poprawić i usunąć transakcję i od razu zobaczyć nowy stan | S-01 | MS-03, MS-11 | proposed |
 | S-03 | compound-operations | zapisać operację złożoną jako jedną całość | S-02 | MS-04 | proposed |
 | S-04 | manual-price-valuation | wpisać cenę aktywa i zobaczyć wartość portfela ze świeżością cen | S-01 | MS-05 | proposed |
@@ -101,7 +105,7 @@ Pomoc w czytaniu: grupuje elementy ze wspólnym łańcuchem zależności. O kole
 
 | Stream | Theme | Chain | Note |
 |---|---|---|---|
-| A | Dziennik transakcji | `F-01` → `S-01` → `S-02` → `S-03` → `S-14` | Główna ścieżka: poprawny stan portfela i jego aktualizowanie. |
+| A | Dziennik transakcji | `F-01` → `F-02` → `S-01` → `S-02` → `S-03` → `S-14` | Główna ścieżka: poprawny stan portfela i jego aktualizowanie. F-02 daje wspólny wygląd widokom ze wszystkich strumieni. |
 | B | Ceny i historia | `S-04` → `S-05` → `S-11` → `S-15` | Dołącza do A przy S-01; S-11 potrzebuje też S-06 ze strumienia C. |
 | C | Obligacje | `S-06` → `S-07` → `S-13` | Dołącza do B przy S-04; S-07 potrzebuje też S-02, a S-13 zależy od S-05, nie od S-07. |
 | D | Wyniki | `S-10` → `S-08` → `S-09` | Elementy niezależne od siebie: S-10 rusza po S-01, a S-08 i S-09 po S-04. |
@@ -125,7 +129,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Outcome:** (foundation) pusta aplikacja uruchamia się lokalnie jednym poleceniem, prywatne pliki są wykluczone z repozytorium, a wyniki obliczeń można porównać z wartościami z arkusza na komputerze użytkownika.
 - **Change ID:** local-app-skeleton
 - **PRD refs:** MS-01, MS-02
-- **Unlocks:** S-01; ścieżka weryfikacji „wynik aplikacji kontra arkusz”, używana też w S-04, S-06, S-08, S-10 i S-11.
+- **Unlocks:** F-02, S-01; ścieżka weryfikacji „wynik aplikacji kontra arkusz”, używana też w S-04, S-06, S-08, S-10 i S-11.
 - **Prerequisites:** —
 - **Parallel with:** —
 - **Blockers:** —
@@ -134,6 +138,19 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Risk:** Ochrona danych musi powstać przed pierwszym importem, bo raz wysłane dane trudno usunąć z historii repozytorium. Zakres ma zostać minimalny: bez tabel i ekranów na zapas.
 - **Status:** in-progress
 
+### F-02: Stały szablon GUI
+
+- **Outcome:** (foundation) każda strona aplikacji ma ten sam układ z menu bocznym, jasny motyw i wspólne komponenty, a test wykrywa widok, który ustala wygląd po swojemu.
+- **Change ID:** gui-template
+- **PRD refs:** MS-16
+- **Unlocks:** S-01 i wszystkie następne widoki, które dziedziczą wygląd zamiast tworzyć własny.
+- **Prerequisites:** F-01
+- **Parallel with:** —
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Zakres ma zostać mały: układ strony, motyw i tylko komponenty potrzebne w S-01. Kolejne komponenty dochodzą razem z widokami. Menu pokazuje tylko strony, które już istnieją. Tabler nie był jeszcze sprawdzony w przeglądarce razem z tą aplikacją.
+- **Status:** proposed
+
 ## Slices
 
 ### S-01: Portfel zgodny z arkuszem
@@ -141,7 +158,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 - **Outcome:** użytkownik może zaimportować stary arkusz i zobaczyć pozycje oraz gotówkę każdego konta, zgodne z arkuszem.
 - **Change ID:** verified-portfolio-import
 - **PRD refs:** MS-01, MS-02, MS-11
-- **Prerequisites:** F-01
+- **Prerequisites:** F-01, F-02
 - **Parallel with:** —
 - **Blockers:** —
 - **Unknowns:**
@@ -332,7 +349,8 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 | Roadmap ID | Change ID | Suggested issue title | Ready for `/10x-plan` | Notes |
 |---|---|---|---|---|
 | F-01 | local-app-skeleton | Lokalny szkielet aplikacji z ochroną danych | yes | Run `/10x-plan local-app-skeleton @context/changes/python-portfolio-tracker/research.md` |
-| S-01 | verified-portfolio-import | Import arkusza i zgodny portfel | no | Po F-01 |
+| F-02 | gui-template | Stały szablon GUI z menu bocznym | yes | Run `/10x-plan gui-template`; research jest w folderze zmiany. Implementacja po F-01 |
+| S-01 | verified-portfolio-import | Import arkusza i zgodny portfel | no | Po F-01 i F-02 |
 | S-02 | transaction-editing | Dodawanie, edycja i usuwanie transakcji | no | Po S-01 |
 | S-03 | compound-operations | Splity, przelewy i wpisy powiązane | no | Po S-02 |
 | S-04 | manual-price-valuation | Wycena portfela z cenami ręcznymi | no | Po S-01 |
@@ -348,7 +366,7 @@ Stan repozytorium na `2026-12-30`, sprawdzony automatycznie. Podsumowanie pokaza
 | S-14 | currency-balances | Salda kont w walutach obcych | no | Po S-03; najpierw decyzja o dacie startowej |
 | S-15 | benchmark-comparison | Porównanie z benchmarkami | no | Po S-11 |
 
-Research jest wspólny dla wszystkich elementów, dlatego podawaj go przy każdym `/10x-plan`. Zmianę `python-portfolio-tracker` warto zarchiwizować dopiero na końcu kamienia milowego, bo archiwizacja przeniesie plik i zerwie odnośniki.
+Research `python-portfolio-tracker` jest wspólny dla wszystkich elementów poza F-02, dlatego podawaj go przy każdym `/10x-plan`. Zmianę `python-portfolio-tracker` warto zarchiwizować dopiero na końcu kamienia milowego, bo archiwizacja przeniesie plik i zerwie odnośniki.
 
 ## Open Roadmap Questions
 
